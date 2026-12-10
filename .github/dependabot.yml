@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    ignore:
+      # stylelint-config-obsidianmd@0.1.0 requires peer stylelint@^17.0.0
+      # (stylelint 18 also removes rules still referenced by stylelint-config-standard@40.0.0)
+      - dependency-name: "stylelint"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
